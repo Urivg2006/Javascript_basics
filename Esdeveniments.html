@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="ca">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interacció d'Esdeveniments</title>
+
+    <style>
+
+        .caixa {
+
+            width: 200px;
+
+            height: 100px;
+
+            margin: 20px;
+
+            text-align: center;
+
+            line-height: 100px;
+
+            border: 2px solid black;
+
+            cursor: pointer;
+
+        }
+
+        
+
+        .actiu {
+
+            background-color: yellow;
+
+            font-weight: bold;
+
+        }
+
+
+
+        #entrada {
+
+            display: block;
+
+            margin: 20px;
+
+            padding: 10px;
+
+            font-size: 16px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <div id="caixa1" class="caixa">Passa per sobre!</div>
+
+    <div id="caixa2" class="caixa">Fes doble clic!</div>
+
+
+
+    <input type="text" id="entrada" placeholder="Escriu alguna cosa...">
+
+    <p id="comptador">Tecles premudes: 0</p>
+
+
+
+    <script>
+
+        const caixa1 = document.getElementById('caixa1');
+
+        const caixa2 = document.getElementById('caixa2');
+
+        const entrada = document.getElementById('entrada');
+
+        const comptador = document.getElementById('comptador');
+
+        let compteTecles = 0;
+
+
+
+        // Event mouseover/mouseout
+
+        caixa1.addEventListener('mouseover', function() {
+
+            this.classList.add('actiu');
+
+            this.textContent = "Dins!";
+
+        });
+
+
+
+        caixa1.addEventListener('mouseout', function() {
+
+            this.classList.remove('actiu');
+
+            this.textContent = "Passa per sobre!";
+
+        });
+
+
+
+        // Event doble clic
+
+        caixa2.addEventListener('dblclick', function() {
+
+            this.textContent = "Doble clic detectat!";
+
+            setTimeout(() => {
+
+                this.textContent = "Fes doble clic!";
+
+            }, 1000);
+
+        });
+
+
+
+        // Events de teclat
+
+        entrada.addEventListener('keyup', function() {
+
+            compteTecles++;
+
+            comptador.textContent = `Tecles premudes: ${compteTecles}`;
+
+        });
+
+
+
+        //Afegir un event de clic dret (contextmenu)
+        caixa2.addEventListener('contextmenu', function(event) {
+            event.preventDefault();
+            this.textContent = "Clic dret detectat!";
+            setTimeout(() => {
+                this.textContent = "Fes doble clic!";
+            }, 1000);
+        });
+        
+        //Crear un comptador de clics per cada caixa
+        let clickCount1 = 0;
+        let clickCount2 = 0;
+
+        caixa1.addEventListener('click', function() {
+            clickCount1++;
+            this.textContent = `Clics: ${clickCount1}`;
+        });
+
+        caixa2.addEventListener('click', function() {
+            clickCount2++;
+            this.textContent = `Clics: ${clickCount2}`;
+        });
+
+        //Mostrar quina tecla s'ha premut a l'input
+        entrada.addEventListener('keydown', function(event) {
+            console.log(`Tecla premuda: ${event.key}`);
+        });
+
+    </script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Hola</title>
+
+</head>
+
+<body>
+
+    <h1>Hola!</h1>
+
+    <button id="boto">Prem aquí</button>
+
+    <script>
+
+        // El nostre codi JavaScript anirà aquí
+        // Our JavaScript code will go here
+
+        document.getElementById('boto').onclick = function() {
+            this.style.backgroundColor = 'yellow';
+            this.style.color = 'red';
+            this.textContent = 'Has premut el botó!';
+            alert('Hola! Has fet el teu primer JavaScript!');
+            //alert('Hola! Has fet el teu primer JavaScript!');
+
+        }
+
+    </script>
+
+</body>
+
+</html>

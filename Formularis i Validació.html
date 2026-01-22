@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="ca">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formulari amb Validacions</title>
+
+    <style>
+
+        .error {
+
+            color: red;
+
+            font-size: 0.8em;
+
+            display: none;
+
+        }
+
+
+
+        .input-error {
+
+            border: 1px solid red;
+
+        }
+
+
+
+        .valid {
+
+            border: 1px solid green;
+
+        }
+
+
+
+        form {
+
+            max-width: 400px;
+
+            margin: 20px auto;
+
+            padding: 20px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 5px;
+
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+
+        }
+
+
+
+        .form-group {
+
+            margin-bottom: 15px;
+
+        }
+
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 5px;
+
+        }
+
+
+
+        input {
+
+            width: 100%;
+
+            padding: 8px;
+
+            font-size: 16px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 4px;
+
+        }
+
+
+
+        button {
+
+            background-color: blue;
+
+            color: white;
+
+            padding: 10px 15px;
+
+            border: none;
+
+            cursor: pointer;
+
+            border-radius: 4px;
+
+        }
+
+
+
+        button:hover {
+
+            background-color: darkblue;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <form id="registre">
+
+        <div class="form-group">
+
+            <label for="nom">Nom:</label>
+
+            <input type="text" id="nom" name="nom" required>
+
+            <div id="error-nom" class="error">El nom ha de tenir almenys 3 caràcters</div>
+
+        </div>
+
+
+
+        <div class="form-group">
+
+            <label for="email">Email:</label>
+
+            <input type="email" id="email" name="email" required><br><br>
+
+            <label for="email_confirm">Confirma l'Email:</label>
+
+            <input type="email" id="email_confirm" name="email_confirm" required>
+
+            <div id="error-email" class="error">L'email no és vàlid</div>
+
+        </div>
+
+
+
+        <div class="form-group">
+
+            <label for="edat">Edat:</label>
+
+            <input type="number" id="edat" name="edat" required>
+
+            <div id="error-edat" class="error">L'edat ha de ser entre 18 i 99</div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="password">Contrasenya:</label>
+            <input type="password" id="password" name="password" required><br><br>
+            <label for="password_confirm">Confirma la Contrasenya:</label>
+            <input type="password" id="password_confirm" name="password_confirm" required>
+            <div id="error-password" class="error">La contrasenya ha de tenir almenys 8 caràcters, 1 majuscula, 1 minuscula i 1 numero</div>
+            <div id="error-password-match" class="error">Les contrasenyes no coincideixen</div>
+        </div>
+
+        <div class="form-group">
+            <label for="Provincia">Provincia:</label>
+            <select id="Provincia" name="Provincia" required>
+                <option value="">-- Selecciona una provincia --</option>
+                <option value="Barcelona">Barcelona</option>
+                <option value="Girona">Girona</option>
+                <option value="Lleida">Lleida</option>
+                <option value="Tarragona">Tarragona</option>
+            </select>
+        </div>
+
+
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
+
+
+    <script>
+
+        const form = document.getElementById('registre');
+
+        const nom = document.getElementById('nom');
+
+        const email = document.getElementById('email');
+
+        const email_confirm = document.getElementById('email_confirm');
+
+        const edat = document.getElementById('edat');
+
+        const password = document.getElementById('password');
+
+        const password_confirm = document.getElementById('password_confirm');
+
+        const provincia = document.getElementById('Provincia');
+
+        // Validació en temps real del camp Nom
+
+        nom.addEventListener('input', function() {
+
+            const errorNom = document.getElementById('error-nom');
+
+            if (this.value.length < 3) {
+
+                errorNom.style.display = 'block';
+
+                this.classList.add('input-error');
+
+                this.classList.remove('valid');
+
+            } else {
+
+                errorNom.style.display = 'none';
+
+                this.classList.remove('input-error');
+
+                this.classList.add('valid');
+
+            }
+
+        });
+
+
+
+        // Validació del formulari complet en enviar
+
+        form.addEventListener('submit', function(e) {
+
+            let valid = true;
+
+
+
+            // Validar nom
+
+            if (nom.value.length < 3) {
+
+                valid = false;
+
+                document.getElementById('error-nom').style.display = 'block';
+
+            }
+
+
+
+            // Validar email
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(email.value)) {
+
+                valid = false;
+
+                document.getElementById('error-email').style.display = 'block';
+
+            }
+
+
+
+            // Validar edat
+
+            const edatNum = parseInt(edat.value);
+
+            if (edatNum < 18 || edatNum > 99) {
+
+                valid = false;
+
+                document.getElementById('error-edat').style.display = 'block';
+
+            }
+
+            // Validar contrasenya
+            if (password.value.length < 8 || !/[A-Z]/.test(password.value) || !/[a-z]/.test(password.value) || !/[0-9]/.test(password.value)) {
+                valid = false;
+                document.getElementById('error-password').style.display = 'block';
+            }
+
+            if (password.value !== password_confirm.value) {
+                valid = false;
+                document.getElementById('error-password-match').style.display = 'block';
+            }
+
+            if (!valid) {
+
+                e.preventDefault(); // Evita l'enviament si hi ha errors
+
+            } else {
+
+                alert('Formulari enviat correctament!');
+
+            }
+            // Validar provincia
+            if (provincia.value === "") {
+                valid = false;
+                alert('Si us plau, selecciona una provincia.');
+            }
+
+        });
+
+    </script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html lang="ca">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mdoficant Elements DOM</title>
+
+  <style>
+
+    .destacat {
+
+      font-weight: bold;
+
+      font-style: italic;
+
+      color: blue;
+
+    }
+
+
+
+    .gran {
+
+      font-size: 2em;
+
+      color: green;
+
+    }
+
+    .stilsnew {
+
+      font-size: 20px;
+
+      color: purple;
+
+      background-color: #e0e0e0;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h1 id="titol">Títol original</h1>
+
+  <p id="text">Aquest és el text original.</p>
+
+
+
+  <button id="boto1">Modifica Text i Títol</button>
+
+  <button id="boto2">Canvia Estil de Text</button>
+
+  <button id="boto3">Aplica/Elimina Classes</button>
+
+  <button id="boto4">Botó per stils</button>
+
+
+
+  <script>
+    let boto1click = 0;
+    let boto2click = 0;
+    let boto3click = 0;
+    let boto4click = 0;
+    // Elements
+
+    const titol = document.getElementById('titol');
+
+    const text = document.getElementById('text');
+
+    const boto1 = document.getElementById('boto1');
+
+    const boto2 = document.getElementById('boto2');
+
+    const boto3 = document.getElementById('boto3');
+
+    const boto4 = document.getElementById('boto4');
+
+    // Esdeveniments
+
+    boto1.onclick = function() {
+
+        text.textContent = "Text modificat!";
+        titol.innerHTML = "Nou <em>títol</em> modificat!";
+        boto1.textContent = "Modifica Text i Títol (Clicat " + boto1click + " vegades)";
+
+        boto1click++;
+        
+    };
+
+
+
+    boto2.onclick = function() {
+
+        text.style.color = 'red';
+
+        text.style.backgroundColor = '#f0f0f0';
+
+        boto2.textContent = "Canvia Estil de Text (Clicat " + boto2click + " vegades)";
+
+        boto2click++;
+
+
+    };
+
+
+
+    boto3.onclick = function() {
+
+        text.classList.toggle('destacat');
+
+        titol.classList.toggle('gran');
+
+        boto3.textContent = "Aplica/Elimina Classes (Clicat " + boto3click + " vegades)";
+
+        boto3click++;
+
+
+    };
+
+    boto4.onclick = function() {
+        boto4.textContent = "Botó per stils (Clicat " + boto4click + " vegades)";
+        boto4click++;
+        if (boto4click % 2 === 1) {
+            text.classList.add('stilsnew');
+        } else {
+            text.classList.remove('stilsnew');
+        }
+    };
+
+  </script>
+
+</body>
+
+</html>

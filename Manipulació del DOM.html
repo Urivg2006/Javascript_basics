@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html lang="ca">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Experimentant el DOM</title>
+
+</head>
+
+<body>
+
+    <h1>Experimentant amb el DOM</h1>
+
+
+
+    <!-- Contenidor amb diversos fills -->
+    <!-- Container with multiple children -->
+
+    <div id="contenidor">
+
+        <h2>Títol dins del contenidor</h2>
+
+        <p>Primer paràgraf dins del contenidor</p>
+
+        <span>Un altre element dins del contenidor</span>
+
+    </div>
+
+
+
+    <!-- Un altre paràgraf per a observar el parentElement -->
+    <!-- Another paragraph to observe the parentElement -->
+
+
+    <p>Paràgraf fora del contenidor</p>
+
+
+
+    <!-- Llista amb dos elements -->
+    <!-- List with two items -->
+
+    <ul id="llista">
+
+        <li>element1</li>
+
+        <li>element2</li>
+
+    </ul>
+
+
+    <script>
+
+        // Veiem l'estructura
+        // See the structure
+
+        console.log(document.getElementById('contenidor'));
+
+
+
+        // Veiem els fills del contenidor
+        // See the children of the container
+
+
+        const contenidor = document.getElementById('contenidor');
+
+        console.log(contenidor.children);
+
+
+
+        // Veiem el pare del primer paràgraf
+        // See the parent of the first paragraph
+
+
+        const paragraf = document.querySelector('p');
+
+        console.log(paragraf.parentElement);
+
+
+
+        // Veiem els elements de la llista
+        // See the elements of the list
+
+
+        const llista = document.getElementById('llista');
+
+        console.log(llista.children);
+
+
+        // Veiem el contingut del primer element de la llista
+
+        const primerElement = llista.children[0];
+
+        console.log(primerElement.textContent);
+
+
+
+        // Veiem el contingut del segon element de la llista
+
+        const segonElement = llista.children[1];
+
+        console.log(segonElement.textContent);
+
+        // Afegim un event listener al botó
+
+            llista.children[0].textContent = 'nova';
+  
+            const nouElement = document.createElement('li');
+            nouElement.textContent = 'Nou element afegit!';
+            llista.appendChild(nouElement);
+
+
+    </script>
+
+</body>
+
+</html>
