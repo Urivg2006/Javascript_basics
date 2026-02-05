@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="ca">
+
+<head>
+
+ <meta charset="UTF-8">
+
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ <title>Carregador de Notícies</title>
+
+ <style>
+
+ body {
+
+ font-family: Arial, sans-serif;
+
+ max-width: 600px;
+
+ margin: 20px auto;
+
+ text-align: center;
+
+ }
+
+
+
+ button {
+
+ padding: 10px 20px;
+
+ font-size: 16px;
+
+ background-color: blue;
+
+ color: white;
+
+ border: none;
+
+ cursor: pointer;
+
+ margin-bottom: 20px;
+
+ }
+
+
+
+ button:disabled {
+
+ background-color: grey;
+
+ cursor: not-allowed;
+
+ }
+
+
+
+ #loading {
+
+ display: none;
+
+ font-style: italic;
+
+ color: gray;
+
+ }
+
+
+
+ article {
+
+ border: 1px solid #ccc;
+
+ padding: 10px;
+
+ margin: 10px 0;
+
+ text-align: left;
+
+ background-color: #f9f9f9;
+ animation: fadeInArticle 0.5s ease-out forwards;
+
+ }
+ @keyframes fadeInArticle {
+    from {
+        opacity: 0;
+        transform: translateY(10px); 
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+ }
+ </style>
+
+</head>
+
+<body>
+
+
+
+ <h1>Notícies Tecnològiques</h1>
+
+ <button id="carregaNoticies">Carrega Notícies</button>
+
+ <button id="Esborrar noticies">Esborrar noticies</button>
+
+ <p id="loading">Carregant notícies...</p>
+
+ <section id="noticies"></section>
+
+
+
+ <script>
+
+ const boto = document.getElementById('carregaNoticies');
+
+ const loading = document.getElementById('loading');
+
+ const noticies = document.getElementById('noticies');
+
+ const boto_delete = document.getElementById('Esborrar noticies');
+
+
+
+ // Simular una API de notícies
+
+ const getNoticies = () => {
+
+ return new Promise(resolve => {
+
+ setTimeout(() => {
+
+ resolve([
+
+ { titol: "Nova versió de JavaScript", text: "ES2024 porta noves funcionalitats...", text: "1k ❤️  |  500 💬" },
+ //{ titol: "New JavaScript version", text: "ES2024 brings new features...", text: "1k ❤️  |  500 💬" },
+
+ { titol: "CSS Grid revoluciona el disseny web", text: "Els desenvolupadors adopten...", text: "195 ❤️  |  50 💬 "},
+ //{ titol: "CSS Grid revolutionizes web design", text: "Developers adopt...", text: "195 ❤️  |  50 💬 "},
+
+ { titol: "El DOM és més fàcil que mai", text: "Noves APIs simplifiquen...", text: "125 ❤️  |  89 💬 " }
+ //{ titol: "DOM is easier than ever", text: "New APIs simplify...", text: "125 ❤️  |  89 💬 " }
+
+ ]);
+
+ }, 1500); // Simulem un retard de 1.5 segons  
+           // Let's simulate a delay of 1.5 seconds
+
+ });
+
+ };
+
+
+
+ boto.addEventListener('click', async function() {
+
+ // Mostrem loading
+ // Show the loading
+
+ loading.style.display = 'block';
+
+ boto.disabled = true;
+
+
+
+ try {
+
+ // Obtenim les notícies
+ // We get the news
+
+ const dades = await getNoticies();
+
+ 
+
+ // Creem el contingut
+ // We create the content
+
+ const html = dades.map(noticia => `
+
+ <article>
+
+ <h3>${noticia.titol}</h3>
+
+ <p>${noticia.text}</p>
+
+ </article>
+
+ `).join('');
+
+
+
+ // Actualitzem la pàgina
+ // We update the page.
+
+ noticies.innerHTML = html;
+
+ } catch (error) {
+
+ noticies.innerHTML = 'Error carregant les notícies';
+ //noticies.innerHTML = 'Error loading news';
+
+ } finally {
+
+ // Amaguem loading
+ // Let's hide loading
+
+ loading.style.display = 'none';
+
+ boto.disabled = false;
+
+ }
+
+ });
+
+   boto_delete.addEventListener('click', async function() {
+
+noticies.style.opacity = '0';
+setTimeout(() => {
+    noticies.innerHTML = '';
+    noticies.style.opacity = '1';
+    boto.disabled = false;
+  }, 300);
+ });
+
+ </script>
+
+
+
+</body>
+
+</html>

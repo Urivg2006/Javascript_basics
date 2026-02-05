@@ -21,6 +21,10 @@ Cada programa aborda un cas d'ús diferent per il·lustrar com es poden aplicar 
     * Respondre a interaccions de l’usuari
 * **`Formularis i Validació.html`**:
     * Comprovar dades d’entrada abans de processar-les
+* **`Javascript vs CSS.html`**:
+    * Fem la mateixa ttransició una en Javascript i una en CSS
+* **`Actualitzant Contingut sense Recarregar.html`**:
+    * Eliminar contingut i mostrar-lo sense recarregar la pagina
 
 > **⚠️PD:** Els HTML estan fets originalment fets en català però he ficat comentaris de la traducció
 ---
@@ -48,5 +52,9 @@ Each program addresses a different use case to illustrate how these basic progra
     * Responding to user interactions.
 * **`Formularis i Validació.html`**:
     * Validating input data before processing.
+* **`Javascript vs CSS.html`**:
+    * We do the same transition once in Javascript and once in CSS
+* **`Actualitzant Contingut sense Recarregar.html`**:
+    * Deleting content and displaying it without reloading the page.
 
 > **⚠️PD:** The HTML files were originally written in Catalan, but I have included comments with the English translations for better understanding.

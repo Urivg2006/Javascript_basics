@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="ca">
+
+<head>
+
+ <meta charset="UTF-8">
+
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ <title>Menú Desplegable i Efectes</title>
+
+ <style>
+    * {
+  box-sizing: border-box;
+}
+
+ .boto-css {
+
+ padding: 10px 20px;
+
+ background-color: blue;
+
+ color: white;
+
+ border: none;
+
+ cursor: pointer;
+
+ transition: transform 0.2s, background-color 0.2s ;
+
+
+ }
+
+
+
+ .boto-css:hover {
+
+ background-color: darkblue;
+
+ transform: scale(1.1);
+
+ rotate: 10deg;
+
+
+ }
+
+
+
+ .boto-js {
+
+ padding: 10px 20px;
+
+ background-color: green;
+
+ color: white;
+
+ border: none;
+
+ cursor: pointer;
+
+ transition: transform 0.2s, background-color 0.2s ease-out;
+
+ }
+.boto-js.active {
+  background-color: darkgreen;
+  transform: scale(1.05);
+  background-color: darkgreen !important;
+  rotate: 10deg;
+}
+
+.boto-js::after {
+  content: ' ▾';
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.boto-js.active::after {
+  transform: rotate(180deg);
+}
+
+.boto-js:hover {
+  background-color: darkgreen;
+  transform: scale(1.05);
+}
+
+
+ .menu {
+
+ max-height: 0;
+
+ overflow: hidden;  
+opacity: 0;
+ transition: max-height 0.3s ease-out, max-height 0.4s ease-out, 
+    opacity 0.4s ease-in, 
+    filter 0.4s ease-in; /*<!-Acordio-*/ /*Acordeon*/
+ filter: blur(5px);
+ 
+ }
+
+ .menu.obert {
+opacity: 1;
+  filter: blur(0);
+ max-height: 200px;
+
+ }
+
+
+
+ .exemple {
+
+ margin: 20px;
+
+ padding: 20px;
+
+ border: 1px solid #ccc;
+
+ width: 250px;
+
+ }
+
+ </style>
+
+</head>
+
+<body>
+
+
+
+ <div class="exemple">
+
+ <h3>Menú Desplegable</h3>
+
+
+
+ <button class="boto-css" onclick="toggleMenu('menuCSS')">Menú CSS</button>
+
+ <div id="menuCSS" class="menu">
+
+ <p>Opció 1</p>
+
+ <p>Opció 2</p>
+
+ <p>Opció 3</p>
+
+ </div>
+
+
+
+ <button class="boto-js" id="botoJS">Menú JavaScript</button>
+
+ <div id="menuJS" class="menu">
+
+ <p>Opció 1</p>
+
+ <p>Opció 2</p>
+
+ <p>Opció 3</p>
+
+ </div>
+
+ </div>
+
+
+
+ <script>
+
+ // Efecte hover amb JavaScript
+ // Efect hover in Javascript
+
+const botoJS = document.getElementById('botoJS');
+const menuJS = document.getElementById('menuJS');
+
+ botoJS.addEventListener('click', function() {
+  this.classList.toggle('active');
+  menuJS.classList.toggle('obert');
+
+  const contingut = this.nextElementSibling;
+  
+  if (contingut.style.maxHeight) {
+    contingut.style.maxHeight = null;
+  } else {
+    contingut.style.maxHeight = contingut.scrollHeight + "px";
+  }
+});
+
+ botoJS.addEventListener('mouseenter', function() {
+
+ this.classList.toggle('active');
+
+ const contingut = this.nextElementSibling;
+
+ this.style.backgroundColor = 'darkgreen';
+
+ this.style.transform = 'scale(1.1)';
+
+  this.style.rotate = '10deg';
+
+ });
+
+
+
+ botoJS.addEventListener('mouseleave', function() {
+
+ this.style.backgroundColor = 'green';
+
+ this.style.transform = 'scale(1)';
+
+ this.style.rotate = '0deg';
+
+ });
+
+
+
+ // Menú amb CSS
+
+ function toggleMenu(id) {
+
+ document.getElementById(id).classList.toggle('obert');
+
+ }
+
+
+
+ // Menú amb JavaScript
+
+ function toggleMenuJS(id) {
+
+ const menu = document.getElementById(id);
+
+ menu.style.display = (menu.style.display === 'none') ? 'block' : 'none';
+
+ }
+
+ </script>
+
+
+
+</body>
+
+</html>
