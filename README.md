@@ -25,10 +25,16 @@ Cada programa aborda un cas d'ús diferent per il·lustrar com es poden aplicar 
     * Fem la mateixa ttransició una en Javascript i una en CSS
 * **`Actualitzant Contingut sense Recarregar.html`**:
     * Eliminar contingut i mostrar-lo sense recarregar la pagina
+---
+
+## 📜 Llicència
+Aquest projecte està sota la llicència **The Unlicense**. Aquest codi és de domini públic i no té cap restricció d'ús. Consulta el fitxer [LICENSE](LICENSE) per a més detalls.
+
+---
 
 > **⚠️PD:** Els HTML estan fets originalment fets en català però he ficat comentaris de la traducció
----
-**Castellà**
+
+**English:**
 
 # 📜 Introduction to JavaScript
 
@@ -56,5 +62,12 @@ Each program addresses a different use case to illustrate how these basic progra
     * We do the same transition once in Javascript and once in CSS
 * **`Actualitzant Contingut sense Recarregar.html`**:
     * Deleting content and displaying it without reloading the page.
+    
+---
+
+## 📜 License
+This project is released under **The Unlicense**. This code is in the public domain and has no restrictions on use. See the [LICENSE](LICENSE) file for details.
+
+---
 
 > **⚠️PD:** The HTML files were originally written in Catalan, but I have included comments with the English translations for better understanding.
